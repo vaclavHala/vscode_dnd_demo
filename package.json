@@ -1,0 +1,56 @@
+{
+  "name": "dnd",
+  "displayName": "dnd",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "webview",
+        "title": "webview"
+      }      ,
+      {
+        "command": "editor",
+        "title": "editor"
+      }      
+    ],
+    "customEditors": [
+      {
+        "viewType": "myeditor",
+        "displayName": "editor",
+        "selector": [{
+          "filenamePattern": "*"
+        }],
+        "priority": "option"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "tree",
+          "name": "tree",
+          "icon": ""
+        }
+      ]
+    }
+
+  },
+  "scripts": {
+    "pack": "vsce pack --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "22.x",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.9.2"
+  }
+}
